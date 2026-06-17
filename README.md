@@ -37,6 +37,8 @@ This mirrors how a config-driven forms product actually has to work: the engine 
 
 ## How I built this with Claude + Cursor
 
+> 📝 Full write-up: [**How I built a config-driven inspection-form engine using Claude + Cursor**](WRITEUP.md) — what worked, what didn't, and what I'd do next.
+
 I drove this with **Claude Code** as a pair-programmer. The workflow:
 
 1. **Pinned the spec.** I put the full brief — including the starter OSHA schema — into a `CLAUDE.md` so the assistant had the requirements in context for every turn, instead of re-explaining.
