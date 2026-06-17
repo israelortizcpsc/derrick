@@ -2,9 +2,11 @@
 
 > Feed it a JSON schema, get a clean, validated, mobile-first inspection form. Change the JSON, the form changes. **No code edits — that's the whole point.**
 
-![Daily crane inspection form on mobile, with the conditional defect section revealed](docs/screenshot-mobile.png)
+![Derrick in action: filling the crane inspection, triggering the conditional defect section, then live-editing the schema in the builder](docs/demo.gif)
 
 **[▶ Live demo](#)** · *(replace this with your deployed link)*
+
+> *Above: filling the inspection, flagging a defect to reveal the escalation section, then switching to the builder and re-rendering the form from edited JSON.*
 
 ---
 
