@@ -1,0 +1,11 @@
+{
+  "name": "derrick",
+  "version": "1.0.0",
+  "description": "A JSON-schema-driven, mobile-first form renderer for field inspections.",
+  "private": true,
+  "scripts": {
+    "start": "npx http-server -p 8123 -c-1",
+    "dev": "npx http-server -p 8123 -c-1 -o"
+  },
+  "license": "MIT"
+}
