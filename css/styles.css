@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Derrick — JSON-schema-driven form renderer
+   Design system: a small, deliberate set of tokens. One accent color,
+   a consistent spacing scale, readable type, gloves-on tap targets.
+   ========================================================================== */
+
+:root {
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+
+  /* Color — one accent, plus semantic states. Ribbiot-ish field green. */
+  --accent: #1f7a4d;
+  --accent-dark: #155c39;
+  --accent-soft: #e6f3ec;
+  --ink: #16201b;
+  --ink-soft: #4a5750;
+  --muted: #7b8a82;
+  --line: #d8e0db;
+  --surface: #ffffff;
+  --bg: #f4f6f5;
+  --danger: #c0392b;
+  --danger-soft: #fdecea;
+  --warn: #b9770a;
+
+  /* Type */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --shadow: 0 1px 2px rgba(22, 32, 27, 0.06), 0 4px 16px rgba(22, 32, 27, 0.05);
+
+  /* Tap target floor — gloves-on thumbs */
+  --tap: 48px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   App shell
+   -------------------------------------------------------------------------- */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-4) var(--space-4);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+.brand__name { font-size: 1.15rem; }
+.brand__tag { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
+
+/* Schema picker + view toggle */
+.controls { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.controls select {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-3);
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink);
+}
+.toggle {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.toggle button {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.toggle button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Layout: form view vs builder view
+   -------------------------------------------------------------------------- */
+.layout { max-width: 1200px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-8); }
+
+.layout--builder {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+  max-width: 1400px;
+}
+@media (min-width: 900px) {
+  .layout--builder { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+.pane { min-width: 0; }
+.pane__head {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+
+.editor {
+  width: 100%;
+  min-height: 60vh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  font-family: "SF Mono", "Cascadia Code", Consolas, Menlo, monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--surface);
+  resize: vertical;
+  tab-size: 2;
+}
+.editor:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 1px; border-color: var(--accent); }
+
+.editor-status {
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+  min-height: 1.4em;
+}
+.editor-status--ok { color: var(--accent); }
+.editor-status--err { color: var(--danger); }
+
+/* --------------------------------------------------------------------------
+   Form card
+   -------------------------------------------------------------------------- */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 680px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.layout--builder .form-card { margin: 0; }
+
+.form-head { padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: 1px solid var(--line); }
+.form-head h1 { margin: 0 0 var(--space-2); font-size: 1.4rem; letter-spacing: -0.01em; }
+.form-head .reference {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: inline-block;
+  background: var(--bg);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+form { padding: var(--space-2) var(--space-5) var(--space-5); }
+
+/* Section */
+.section { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.section:last-of-type { border-bottom: 0; }
+.section > h2 {
+  font-size: 1.05rem;
+  margin: 0 0 var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.section__count {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+/* Conditional sections animate in */
+.section--conditional {
+  border-left: 3px solid var(--warn);
+  padding-left: var(--space-3);
+  margin-left: calc(-1 * var(--space-3));
+  background: linear-gradient(90deg, rgba(185,119,10,0.05), transparent 40%);
+}
+
+/* Field */
+.field { margin: var(--space-4) 0; }
+.field > label, .fieldset > legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--ink);
+}
+.req { color: var(--danger); margin-left: 2px; }
+.optional { color: var(--muted); font-weight: 500; font-size: 0.85em; }
+.hint { display: block; font-size: 0.85rem; color: var(--ink-soft); margin: -2px 0 var(--space-2); }
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  min-height: var(--tap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+}
+textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* Radio / checkbox groups — big tap targets, card-like */
+.fieldset { border: 0; padding: 0; margin: 0; }
+.choice-grid { display: grid; gap: var(--space-2); }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: var(--surface);
+  font-weight: 500;
+}
+.choice:hover { border-color: var(--accent); }
+.choice input { width: 22px; height: 22px; accent-color: var(--accent); margin: 0; flex: none; }
+.choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
+
+input[type="file"] {
+  width: 100%;
+  font: inherit;
+  padding: var(--space-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.file-preview { margin-top: var(--space-2); }
+.file-preview img { max-width: 100%; max-height: 220px; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+
+/* Error text — specific, tied to input via aria-describedby */
+.error-text {
+  display: none;
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: var(--space-2);
+  font-weight: 500;
+}
+.error-text::before { content: "⚠ "; }
+.field--invalid .error-text { display: block; }
+
+.char-count { font-size: 0.8rem; color: var(--muted); text-align: right; margin-top: var(--space-1); }
+.char-count--over { color: var(--danger); }
+
+/* --------------------------------------------------------------------------
+   Submit + summary
+   -------------------------------------------------------------------------- */
+.form-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-top: var(--space-4);
+}
+.btn {
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: var(--accent-dark); }
+.btn--ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.btn--ghost:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.form-banner {
+  display: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-4) 0 0;
+  font-weight: 500;
+}
+.form-banner--err { display: block; background: var(--danger-soft); color: var(--danger); }
+.form-banner--ok { display: block; background: var(--accent-soft); color: var(--accent-dark); }
+
+.payload {
+  margin-top: var(--space-4);
+  background: #0f1714;
+  color: #d6e7df;
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  overflow: auto;
+  font-family: "SF Mono", "Cascadia Code", Consolas, Menlo, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.payload[hidden] { display: none; }
+
+/* --------------------------------------------------------------------------
+   Print — a clean inspection record
+   -------------------------------------------------------------------------- */
+@media print {
+  .app-header, .form-actions, .editor, .pane--editor, .payload, .form-banner { display: none !important; }
+  body { background: #fff; }
+  .form-card { box-shadow: none; border: 0; max-width: none; }
+  .section--conditional { border-left: 0; background: none; }
+  .choice:has(input:checked) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .section { animation: fade 0.18s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
