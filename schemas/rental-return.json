@@ -1,0 +1,113 @@
+{
+  "formId": "equipment-rental-return",
+  "title": "Equipment Rental — Return Condition",
+  "reference": "Rental check-in · damage & fuel assessment",
+  "submitLabel": "Check equipment in",
+  "sections": [
+    {
+      "id": "agreement",
+      "title": "Rental & Customer",
+      "fields": [
+        { "id": "returnDate", "label": "Return Date", "type": "date", "required": true },
+        { "id": "customer", "label": "Customer / Company", "type": "text", "required": true },
+        {
+          "id": "contractId",
+          "label": "Contract #",
+          "type": "text",
+          "required": true,
+          "pattern": "^RC-\\d{4,6}$",
+          "hint": "Format: RC- followed by 4–6 digits — e.g. RC-20418",
+          "patternMessage": "Contract numbers look like RC-20418."
+        },
+        {
+          "id": "category",
+          "label": "Equipment Category",
+          "type": "select",
+          "required": true,
+          "options": ["Excavator", "Skid Steer", "Boom Lift", "Generator", "Compactor"]
+        }
+      ]
+    },
+    {
+      "id": "meters",
+      "title": "Meters & Fuel",
+      "fields": [
+        { "id": "hoursOut", "label": "Hour Meter — Out", "type": "number", "required": true, "min": 0 },
+        { "id": "hoursIn", "label": "Hour Meter — In", "type": "number", "required": true, "min": 0 },
+        {
+          "id": "fuelLevel",
+          "label": "Fuel Level on Return",
+          "type": "select",
+          "required": true,
+          "options": ["Full", "3/4", "1/2", "1/4", "Empty"]
+        },
+        {
+          "id": "cleanReturn",
+          "label": "Returned washed / clean?",
+          "type": "radio",
+          "required": true,
+          "options": ["Yes", "No"]
+        }
+      ]
+    },
+    {
+      "id": "condition",
+      "title": "Condition Assessment",
+      "fields": [
+        {
+          "id": "damage",
+          "label": "Any new damage beyond normal wear?",
+          "type": "radio",
+          "required": true,
+          "options": ["No damage", "Damage found"]
+        }
+      ]
+    },
+    {
+      "id": "damageDetail",
+      "title": "Damage Detail & Charges",
+      "showWhen": {
+        "anyOf": [{ "field": "damage", "equals": "Damage found" }]
+      },
+      "fields": [
+        {
+          "id": "damageType",
+          "label": "Type of Damage",
+          "type": "select",
+          "required": true,
+          "options": ["Cosmetic", "Mechanical", "Structural", "Missing parts"]
+        },
+        {
+          "id": "damageNotes",
+          "label": "Describe the damage",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 400
+        },
+        {
+          "id": "estCharge",
+          "label": "Estimated repair charge (USD)",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "max": 100000
+        },
+        { "id": "damagePhoto", "label": "Damage photo", "type": "file", "accept": "image/*" }
+      ]
+    },
+    {
+      "id": "signoff",
+      "title": "Check-In Sign-Off",
+      "fields": [
+        {
+          "id": "depositAction",
+          "label": "Deposit",
+          "type": "radio",
+          "required": true,
+          "options": ["Refund in full", "Partial hold", "Full hold"]
+        },
+        { "id": "agent", "label": "Yard Agent (type full name)", "type": "text", "required": true }
+      ]
+    }
+  ]
+}

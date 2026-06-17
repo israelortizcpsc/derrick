@@ -1,0 +1,117 @@
+{
+  "formId": "daily-crane-inspection",
+  "title": "Daily / Pre-Shift Crane Inspection",
+  "reference": "OSHA 29 CFR 1926.1412(d) · ASME B30.5",
+  "submitLabel": "Submit inspection",
+  "sections": [
+    {
+      "id": "header",
+      "title": "Job & Equipment",
+      "fields": [
+        { "id": "date", "label": "Inspection Date", "type": "date", "required": true },
+        { "id": "operator", "label": "Operator Name", "type": "text", "required": true },
+        {
+          "id": "craneType",
+          "label": "Crane Type",
+          "type": "select",
+          "required": true,
+          "options": ["Mobile / Truck", "Crawler", "Tower", "Overhead / Gantry"]
+        },
+        {
+          "id": "unitId",
+          "label": "Unit / Asset ID",
+          "type": "text",
+          "required": true,
+          "pattern": "^[A-Za-z]{2,4}-\\d{2,5}$",
+          "hint": "Format: 2–4 letters, a dash, then digits — e.g. CRN-1042",
+          "patternMessage": "Use the asset format like CRN-1042 (letters, dash, numbers)."
+        },
+        { "id": "hours", "label": "Hour Meter", "type": "number", "min": 0, "hint": "Reading from the hour meter, in hours." }
+      ]
+    },
+    {
+      "id": "walkaround",
+      "title": "Walk-Around Checks",
+      "fields": [
+        {
+          "id": "wireRope",
+          "label": "Wire rope (broken strands, bird-caging, corrosion)",
+          "type": "radio",
+          "required": true,
+          "options": ["Pass", "Defect"]
+        },
+        {
+          "id": "leaks",
+          "label": "Hydraulic / fluid leaks",
+          "type": "radio",
+          "required": true,
+          "options": ["Pass", "Defect"]
+        },
+        {
+          "id": "brakeDrift",
+          "label": "Brake-drift test (load held, no perceptible drift)",
+          "type": "radio",
+          "required": true,
+          "options": ["Pass", "Defect"]
+        },
+        {
+          "id": "outriggers",
+          "label": "Outriggers / structure / bolts",
+          "type": "radio",
+          "required": true,
+          "options": ["Pass", "Defect"]
+        }
+      ]
+    },
+    {
+      "id": "defect",
+      "title": "Defect & Escalation",
+      "showWhen": {
+        "anyOf": [
+          { "field": "wireRope", "equals": "Defect" },
+          { "field": "leaks", "equals": "Defect" },
+          { "field": "brakeDrift", "equals": "Defect" },
+          { "field": "outriggers", "equals": "Defect" }
+        ]
+      },
+      "fields": [
+        {
+          "id": "severity",
+          "label": "Severity",
+          "type": "select",
+          "required": true,
+          "options": ["Monitor", "Repair before next shift", "Out of service NOW"]
+        },
+        {
+          "id": "removeFromService",
+          "label": "Remove from service?",
+          "type": "radio",
+          "required": true,
+          "options": ["Yes", "No"]
+        },
+        {
+          "id": "notes",
+          "label": "Describe defect (report, don't repair)",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 500
+        },
+        { "id": "photo", "label": "Photo evidence", "type": "file", "accept": "image/*" }
+      ]
+    },
+    {
+      "id": "signoff",
+      "title": "Sign-Off",
+      "fields": [
+        {
+          "id": "fitForUse",
+          "label": "Crane fit for use this shift?",
+          "type": "radio",
+          "required": true,
+          "options": ["Yes", "No"]
+        },
+        { "id": "signature", "label": "Operator Signature (type full name)", "type": "text", "required": true }
+      ]
+    }
+  ]
+}
