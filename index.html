@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Derrick — a JSON-schema-driven, mobile-first form renderer for field inspections (OSHA crane inspection demo)." />
+  <meta name="theme-color" content="#1f7a4d" />
+  <title>Derrick — JSON-schema form renderer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f7a4d'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>D</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="visually-hidden" href="#form-mount">Skip to form</a>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">D</span>
+        <span>
+          <span class="brand__name">Derrick</span>
+          <span class="brand__tag"> · schema-driven inspection forms</span>
+        </span>
+      </div>
+
+      <div class="controls">
+        <label class="visually-hidden" for="schema-picker">Choose a form</label>
+        <select id="schema-picker" aria-label="Choose a form">
+          <option value="crane-inspection">Daily Crane Inspection</option>
+          <option value="rental-return">Equipment Rental Return</option>
+        </select>
+
+        <div class="toggle" role="group" aria-label="View mode">
+          <button type="button" id="view-form" aria-pressed="true">Form</button>
+          <button type="button" id="view-builder" aria-pressed="false">Builder</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <section class="pane pane--editor" id="pane-editor" hidden>
+      <h2 class="pane__head">Schema (edit live)</h2>
+      <label class="visually-hidden" for="editor">JSON schema editor</label>
+      <textarea id="editor" class="editor" spellcheck="false" aria-describedby="editor-status"></textarea>
+      <p id="editor-status" class="editor-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="pane pane--form">
+      <h2 class="pane__head" hidden>Rendered form</h2>
+      <div id="form-mount"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
