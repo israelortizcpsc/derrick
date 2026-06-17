@@ -4,7 +4,7 @@
 
 ![Derrick in action: filling the crane inspection, triggering the conditional defect section, then live-editing the schema in the builder](docs/demo.gif)
 
-**[▶ Live demo](#)** · *(replace this with your deployed link)*
+**[▶ Live demo](https://israelortizcpsc.github.io/derrick/)**
 
 > *Above: filling the inspection, flagging a defect to reveal the escalation section, then switching to the builder and re-rendering the form from edited JSON.*
 
